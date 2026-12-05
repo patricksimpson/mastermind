@@ -1,0 +1,13 @@
+<!-- Pointer suite mark — pointer.bet -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="ptr-mark-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#ptr-mark-grad)" />
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7.5" stroke="#ffffff" stroke-opacity="0.18" />
+  <path d="M11 19.5L22.5 9.5L19.5 23L16.5 18.8L11 19.5Z" fill="#93c5fd" fill-opacity="0.45" />
+  <path d="M8.5 14.2L23.2 8.8L17.8 23.5L15.1 16.9L8.5 14.2Z" fill="#ffffff" />
+</svg>
