@@ -195,7 +195,7 @@ const App = () => {
 
   function showColorPicker(ele) {
     let pEle = document.getElementById("color-picker");
-    pEle.style.display = "block";
+    pEle.style.display = "flex";
   }
 
   function pickColor(e) {
@@ -367,79 +367,90 @@ const App = () => {
   if (!mode) {
     return (
       <div className="App">
-        <h1>
-          Mastermind <img src="favicon.png" className="icon" />
-        </h1>
-        <h2>New Game</h2>
-        <label title="Allow multiple of the same colors to appear in the code">
-          <input
-            type="checkbox"
-            onChange={(e) => {
-              setDoubles(e.target.checked);
-            }}
-            value={doubles}
-            checked={doubles ? 'checked' : ''}
-          />
-          Allow doubles in the code?
-        </label>
-        <label title="Allow blanks to appear in the code">
-          <input
-            type="checkbox"
-            onChange={(e) => {
-              setBlanks(e.target.checked);
-            }}
-            value={blanks}
-            checked={blanks ? 'checked' : ''}
-          />
-          Allow blanks in the code?
-        </label>
-        <label title="Emoji Mode">
-          <input
-            type="checkbox"
-            onChange={(e) => {
-              setEmojiMode(e.target.checked);
-            }}
-            value={emojiMode}
-            checked={emojiMode ? 'checked' : ''}
-          />
-😀 mode
-        </label>
-        <br />
-        <br />
-        <button
-          className="button"
-          onClick={() => {
-            setMode(6);
-          }}
-        >
-          Easy
-        </button>{" "}
-        <button
-          className="button"
-          onClick={() => {
-            setMode(7);
-          }}
-        >
-          Medium
-        </button>{" "}
-        <button
-          className="button"
-          onClick={() => {
-            setMode(8);
-          }}
-        >
-          Hard
-        </button>{" "}
-        <div className="share">
-          <h2>Custom Game</h2>
-          <button
-            className="button"
-            onClick={() => {
-              setMode(1);
-            }}
-          >
-            Create Code
-          </button>{" "}
+        <div className="top-nav">
+          <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
+        </div>
+        <header className="mm-header">
+          <h1>
+            <img src="favicon.png" className="icon" alt="" /> Mastermind
+          </h1>
+          <p className="subtitle">Crack the secret 4-color code in 10 guesses.</p>
+        </header>
+        <div className="card">
+          <h2 className="section-title">New Game</h2>
+          <div className="options-grid">
+            <label className="option-pill" title="Allow multiple of the same colors to appear in the code">
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  setDoubles(e.target.checked);
+                }}
+                value={doubles}
+                checked={doubles ? 'checked' : ''}
+              />
+              <span>Allow doubles</span>
+            </label>
+            <label className="option-pill" title="Allow blanks to appear in the code">
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  setBlanks(e.target.checked);
+                }}
+                value={blanks}
+                checked={blanks ? 'checked' : ''}
+              />
+              <span>Allow blanks</span>
+            </label>
+            <label className="option-pill" title="Emoji Mode">
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  setEmojiMode(e.target.checked);
+                }}
+                value={emojiMode}
+                checked={emojiMode ? 'checked' : ''}
+              />
+              <span>😀 Emoji mode</span>
+            </label>
+          </div>
+          <div className="mode-buttons">
+            <button
+              className="button button--easy"
+              onClick={() => {
+                setMode(6);
+              }}
+            >
+              Easy <small>6 colors</small>
+            </button>
+            <button
+              className="button button--medium"
+              onClick={() => {
+                setMode(7);
+              }}
+            >
+              Medium <small>7 colors</small>
+            </button>
+            <button
+              className="button button--hard"
+              onClick={() => {
+                setMode(8);
+              }}
+            >
+              Hard <small>8 colors</small>
+            </button>
+          </div>
+          <div className="share">
+            <h2 className="section-title">Custom Game</h2>
+            <p className="muted-copy">Pick your own secret code and challenge a friend.</p>
+            <button
+              className="button button--secondary"
+              onClick={() => {
+                setMode(1);
+              }}
+            >
+              Create Code
+            </button>
+          </div>
         </div>
         <Footer />
       </div>
@@ -497,152 +508,167 @@ const App = () => {
     let index = 1;
     return (
       <div className={extraClass}>
-        <h1>
-          Mastermind <img src="favicon.png" className="icon" />
-        </h1>
-
-        <div>Create a code and share with a friend!</div>
-        <div className="options">
-        <label title="Allow blanks to appear in the code">
-          <input
-            type="checkbox"
-            onChange={(e) => {
-              setBlanks(e.target.checked);
-            }}
-          />
-          Allow blanks in the code?
-        </label>
+        <div className="top-nav">
+          <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
+          <button className="nav-btn" onClick={newGame}>New Game</button>
         </div>
-        <div className="code-box">
-
-          <div
-            key={`mm-${index}`}
-            id={`row-${row}`}
-            className={`code-row ${index == 0 ? "highlight" : null}`}
-          >
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 1);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 2);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 3);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 4);
-              }}
-              className="code-space"
-            ></div>
+        <header className="mm-header">
+          <h1>
+            <img src="favicon.png" className="icon" alt="" /> Mastermind
+          </h1>
+          <p className="subtitle">Create a secret code and share it with a friend!</p>
+        </header>
+        <div className="card">
+          <div className="options">
+            <label className="option-pill" title="Allow blanks to appear in the code">
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  setBlanks(e.target.checked);
+                }}
+              />
+              <span>Allow blanks in the code</span>
+            </label>
           </div>
-          {!showShare && <ColorPicker mode={8} pickColor={pickColor} blanks={blanks} emojiMode={emojiMode}/>}
+          <div className="board-stage">
+            <div className="code-box">
+              <div
+                key={`mm-${index}`}
+                id={`row-${row}`}
+                className={`code-row ${index == 0 ? "highlight" : null}`}
+              >
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 1);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 2);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 3);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 4);
+                  }}
+                  className="code-space"
+                ></div>
+              </div>
+              {!showShare && <ColorPicker mode={8} pickColor={pickColor} blanks={blanks} emojiMode={emojiMode}/>}
+            </div>
+          </div>
+          <div className="actions-row">
+            <button
+              onClick={shareGame}
+              className="button"
+              title="share code with a friend"
+            >
+              Share Code
+            </button>
+            <button className="button button--secondary" onClick={newGame}>
+              Return
+            </button>
+          </div>
+          {showShare && (
+            <div className="share">
+              <a className="share-url" href={share}>{share}</a>
+            </div>
+          )}
         </div>
-        <button
-          onClick={shareGame}
-          className="button"
-          title="share code with a friend"
-        >
-          Share Code
-        </button>
-        {showShare && (
-          <div className="share">
-            <a href={share}>{share}</a>
-          </div>
-        )}
-        <br />
-        <br />
-        <button className="button" onClick={newGame}>
-          Return
-        </button>
         <Footer />
       </div>
     );
   }
   return (
     <div className={extraClass}>
-      <h1>
-        Mastermind <img src="favicon.png" className="icon" />
-      </h1>
-      {sharedGame && <div>(shared game)</div>}
-      {status && <h2>{status}</h2>}
-      <div className="code-box">
-        {rows.map((row, index) => (
-          <div
-            key={`mm-${index}`}
-            id={`row-${row}`}
-            className={`code-row ${index == 0 ? "highlight" : null}`}
-          >
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 1);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 2);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 3);
-              }}
-              className="code-space"
-            ></div>
-            <div
-              onClick={(e) => {
-                setColor(e.target, row, 4);
-              }}
-              className="code-space"
-            ></div>
-            <div className="grade" id={`grade-${row}`}>
-              <span id={`peg-${row}-1`} className="peg" />
-              <span id={`peg-${row}-2`} className="peg" />
-              <span id={`peg-${row}-3`} className="peg" />
-              <span id={`peg-${row}-4`} className="peg" />
+      <div className="top-nav">
+        <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
+        <button className="nav-btn" onClick={newGame}>New Game</button>
+      </div>
+      <header className="mm-header">
+        <h1>
+          <img src="favicon.png" className="icon" alt="" /> Mastermind
+        </h1>
+        {sharedGame && <span className="shared-badge">Shared Game</span>}
+      </header>
+      {status && <div className="status-banner">{status}</div>}
+      <div className="card board-card">
+        <div className="board-stage">
+          <div className="code-box">
+            {rows.map((row, index) => (
+              <div
+                key={`mm-${index}`}
+                id={`row-${row}`}
+                className={`code-row ${index == 0 ? "highlight" : null}`}
+              >
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 1);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 2);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 3);
+                  }}
+                  className="code-space"
+                ></div>
+                <div
+                  onClick={(e) => {
+                    setColor(e.target, row, 4);
+                  }}
+                  className="code-space"
+                ></div>
+                <div className="grade" id={`grade-${row}`}>
+                  <span id={`peg-${row}-1`} className="peg" />
+                  <span id={`peg-${row}-2`} className="peg" />
+                  <span id={`peg-${row}-3`} className="peg" />
+                  <span id={`peg-${row}-4`} className="peg" />
+                </div>
+              </div>
+            ))}
+            <div id="answer" className="code-row answer-row">
+              <div id={`answer-1`} className="code-space"></div>
+              <div id={`answer-2`} className="code-space"></div>
+              <div id={`answer-3`} className="code-space"></div>
+              <div id={`answer-4`} className="code-space"></div>
+              <div className="grade" />
             </div>
+            <ColorPicker mode={mode} pickColor={pickColor} blanks={blanks} emojiMode={emojiMode} />
           </div>
-        ))}
-        <div id="answer" className="code-row answer-row">
-          <div id={`answer-1`} className="code-space"></div>
-          <div id={`answer-2`} className="code-space"></div>
-          <div id={`answer-3`} className="code-space"></div>
-          <div id={`answer-4`} className="code-space"></div>
-          <div className="grade" />
         </div>
-        <ColorPicker mode={mode} pickColor={pickColor} blanks={blanks} emojiMode={emojiMode} />
+        <div className="actions-row">
+          <button id="score-button" onClick={gradeRow} className={`button ${!blanks ? 'off' : ''}`}>
+            Score Row
+          </button>
+          <button
+            onClick={shareGame}
+            className="button button--secondary"
+            title="share code with a friend"
+          >
+            Share Code
+          </button>
+        </div>
+        {showShare && (
+          <div className="share">
+            <a className="share-url" href={share}>{share}</a>
+          </div>
+        )}
       </div>
-    <button id="score-button" onClick={gradeRow} className={`button ${!blanks ? 'off' : ''}`}>
-        Score
-      </button>
-      <div className="share">
-        <button
-          onClick={shareGame}
-          className="button"
-          title="share code with a friend"
-        >
-          Share Code
-        </button>
-        <br />
-        <br />
-        {showShare && <a href={share}>{share}</a>}
-      </div>
-      {sharedGame && (
-        <button className="button" onClick={newGame}>
-          New Game
-        </button>
-      )}
       <Footer />
     </div>
   );
