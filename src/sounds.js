@@ -35,17 +35,46 @@ function tone(freq, duration, startOffset = 0, gainPeak = 0.12, type = "sine") {
   osc.stop(now + duration + 0.02);
 }
 
-const SLOT_NOTES = [523.25, 587.33, 659.25, 783.99]; // C5, D5, E5, G5
-
 export function playSelect() {
-  tone(420, 0.055, 0, 0.05, "triangle");
+  tone(360, 0.04, 0, 0.04, "sine");
 }
 
-export function playPlace(slot = 1) {
-  const idx = Math.max(0, Math.min(3, (slot || 1) - 1));
-  const freq = SLOT_NOTES[idx];
-  tone(freq, 0.13, 0, 0.11, "sine");
-  tone(freq * 1.5, 0.07, 0.005, 0.035, "triangle");
+export function playPlace() {
+  const c = getCtx();
+  if (!c) return;
+  const now = c.currentTime;
+
+  // Soft wooden/plastic peg "plunk" (smooth downward pitch drop)
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(320, now);
+  osc.frequency.exponentialRampToValueAtTime(145, now + 0.085);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+
+  osc.connect(gain);
+  gain.connect(c.destination);
+  osc.start(now);
+  osc.stop(now + 0.11);
+
+  // Subtle soft tap attack
+  const tap = c.createOscillator();
+  const tapGain = c.createGain();
+  tap.type = "triangle";
+  tap.frequency.setValueAtTime(640, now);
+  tap.frequency.exponentialRampToValueAtTime(220, now + 0.02);
+
+  tapGain.gain.setValueAtTime(0.0001, now);
+  tapGain.gain.exponentialRampToValueAtTime(0.05, now + 0.003);
+  tapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+
+  tap.connect(tapGain);
+  tapGain.connect(c.destination);
+  tap.start(now);
+  tap.stop(now + 0.03);
 }
 
 export function playScore(hasHits = true) {
