@@ -344,6 +344,23 @@ const App = () => {
     }, 10);
   }
 
+  function clearRow() {
+    if (status || currentRow > 10) return;
+    let $spaces = document.querySelectorAll(`#row-${currentRow} .code-space`);
+    if (!$spaces.length) return;
+    $spaces.forEach((space) => {
+      space.className = "code-space";
+      space.innerHTML = "";
+    });
+    setPicks(["", "", "", ""]);
+    if (!blanks) {
+      let $score = document.getElementById("score-button");
+      if ($score) $score.classList.add("off");
+    }
+    playSelect();
+    setColor($spaces[0], currentRow, 1);
+  }
+
   function newGame() {
     setSharedGame(null);
     window.location.href = window.location.origin + window.location.pathname;
@@ -607,6 +624,13 @@ const App = () => {
             >
               Share Code
             </button>
+            <button
+              onClick={clearRow}
+              className="button button--secondary"
+              title="Clear all pegs in this row"
+            >
+              Clear Row
+            </button>
             <button className="button button--secondary" onClick={newGame}>
               Return
             </button>
@@ -688,6 +712,13 @@ const App = () => {
         <div className="actions-row">
           <button id="score-button" onClick={gradeRow} className={`button ${!blanks ? 'off' : ''}`}>
             Score Row
+          </button>
+          <button
+            onClick={clearRow}
+            className="button button--secondary"
+            title="Clear all pegs in the current row"
+          >
+            Clear Row
           </button>
           <button
             onClick={shareGame}
