@@ -649,7 +649,17 @@ const App = () => {
     <div className={extraClass}>
       <div className="top-nav">
         <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
-        <button className="nav-btn" onClick={newGame}>New Game</button>
+        <div className="nav-actions">
+          <button
+            className="nav-btn"
+            onClick={handleToggleMute}
+            title={muted ? "Turn sound on" : "Turn sound off"}
+            aria-label={muted ? "Turn sound on" : "Turn sound off"}
+          >
+            {muted ? "🔇 Sound Off" : "🔊 Sound On"}
+          </button>
+          <button className="nav-btn" onClick={newGame}>New Game</button>
+        </div>
       </div>
       <header className="mm-header">
         <h1>
