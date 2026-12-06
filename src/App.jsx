@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import logo from "./logo.png";
 import "./App.css";
+import { playSelect, playPlace, playScore, playWin, playLose, isMuted, toggleMute } from "./sounds";
 
 const K = ["z", "x", "a", "b"];
 const C = [0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144].reverse();
@@ -36,6 +37,11 @@ const App = () => {
   const [blanks, setBlanks] = useState(false);
   const [mode, setMode] = useState();
   const [emojiMode, setEmojiMode] = useState(false);
+  const [muted, setMuted] = useState(isMuted());
+
+  function handleToggleMute() {
+    setMuted(toggleMute());
+  }
 
   useEffect(() => {
     setSharedGame(null);
@@ -173,11 +179,12 @@ const App = () => {
     return array;
   }
 
-  function setColor(ele, row, space) {
+  function setColor(ele, row, space, playSound = false) {
     if (!ele) {
       return;
     }
     if (row !== currentRow) return;
+    if (playSound) playSelect();
     if (ele == currentPickEle) {
       ele.classList.remove("highlight");
       setCurrentPick(null);
@@ -200,6 +207,7 @@ const App = () => {
 
   function pickColor(e) {
     if (currentPickEle) {
+      playPlace(currentPick);
       let curPick = picks;
       let color = e.target.dataset.color;
       curPick[currentPick - 1] = color;
@@ -302,8 +310,14 @@ const App = () => {
         window.localStorage.setItem(gameId, currentRow);
         setStatus(`You won in ${currentRow}! ${emoji}`);
       }
+      playWin();
       reveal();
     } else {
+      if (currentRow >= 10) {
+        playLose();
+      } else {
+        playScore(sumWithInitial > 0);
+      }
       setCurrentPick(1);
       setCurrentRow(currentRow + 1);
     }
@@ -369,6 +383,16 @@ const App = () => {
       <div className="App">
         <div className="top-nav">
           <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
+          <div className="nav-actions">
+            <button
+              className="nav-btn"
+              onClick={handleToggleMute}
+              title={muted ? "Unmute sound effects" : "Mute sound effects"}
+              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+            >
+              {muted ? "🔇" : "🔊"}
+            </button>
+          </div>
         </div>
         <header className="mm-header">
           <h1>
@@ -510,7 +534,17 @@ const App = () => {
       <div className={extraClass}>
         <div className="top-nav">
           <a className="hub-link" href="https://games.izerop.com/">&larr; All Games</a>
-          <button className="nav-btn" onClick={newGame}>New Game</button>
+          <div className="nav-actions">
+            <button
+              className="nav-btn"
+              onClick={handleToggleMute}
+              title={muted ? "Unmute sound effects" : "Mute sound effects"}
+              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+            >
+              {muted ? "🔇" : "🔊"}
+            </button>
+            <button className="nav-btn" onClick={newGame}>New Game</button>
+          </div>
         </div>
         <header className="mm-header">
           <h1>
@@ -539,25 +573,25 @@ const App = () => {
               >
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 1);
+                    setColor(e.target, row, 1, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 2);
+                    setColor(e.target, row, 2, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 3);
+                    setColor(e.target, row, 3, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 4);
+                    setColor(e.target, row, 4, true);
                   }}
                   className="code-space"
                 ></div>
@@ -611,25 +645,25 @@ const App = () => {
               >
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 1);
+                    setColor(e.target, row, 1, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 2);
+                    setColor(e.target, row, 2, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 3);
+                    setColor(e.target, row, 3, true);
                   }}
                   className="code-space"
                 ></div>
                 <div
                   onClick={(e) => {
-                    setColor(e.target, row, 4);
+                    setColor(e.target, row, 4, true);
                   }}
                   className="code-space"
                 ></div>

@@ -21,6 +21,12 @@ body {
   margin-bottom: 12px;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .hub-link {
   display: inline-flex;
   align-items: center;
@@ -278,7 +284,7 @@ h1 {
 .code-box {
   border: 2px solid #cbd5e1;
   background: #f8fafc;
-  width: 244px;
+  width: 262px;
   position: relative;
   border-radius: 14px;
   overflow: visible;
@@ -376,21 +382,42 @@ h1 {
 
 .grade {
   display: grid;
-  grid-template-columns: repeat(2, 11px);
-  grid-template-rows: repeat(2, 11px);
-  gap: 4px;
-  padding: 2px;
+  grid-template-columns: repeat(2, 12px);
+  grid-template-rows: repeat(2, 12px);
+  gap: 5px;
+  padding: 5px;
   margin-left: 4px;
+  border-radius: 9px;
+  background: #1e293b;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   flex: none;
 }
 
+.answer-row .grade {
+  background: transparent;
+  box-shadow: none;
+}
+
 .peg {
-  height: 11px;
-  width: 11px;
+  height: 12px;
+  width: 12px;
   border-radius: 50%;
-  background-color: #cbd5e1;
-  border: 1px solid rgba(15, 23, 42, 0.15);
+  background-color: #334155;
+  border: 1px solid #0f172a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   display: block;
+}
+
+.peg.white {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.peg.red {
+  background: radial-gradient(circle at 32% 30%, #ff8585, #ef4444 70%);
+  border: 1.5px solid #991b1b;
+  box-shadow: 0 0 4px rgba(239, 68, 68, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 /* Peg colors */
@@ -522,7 +549,7 @@ h1 {
   }
 
   .code-box {
-    width: 226px;
+    width: 242px;
   }
 
   .code-space {
